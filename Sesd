@@ -1,0 +1,115 @@
+-- Load UI Library
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/x2zu/OPEN-SOURCE-UI-ROBLOX/refs/heads/main/X2ZU%20UI%20ROBLOX%20OPEN%20SOURCE/DummyUi-leak-by-x2zu/fetching-main/Tools/Framework.luau"))()
+
+-- Create Main Window
+local Window = Library:Window({
+    Title = "x34 [ rMix : ]",
+    Desc = "x2zu on top",
+    Icon = 105059922903197,
+    Theme = "Dark",
+    Config = {
+        Keybind = Enum.KeyCode.LeftControl,
+        Size = UDim2.new(0, 500, 0, 400)
+    },
+    CloseUIButton = {
+        Enabled = true,
+        Text = "iloveRemix"
+    }
+})
+
+------------------------------------------------------
+---------------------- TAB MAIN ----------------------
+------------------------------------------------------
+
+local Tab = Window:Tab({Title = "เมนู", Icon = "Gun"}) do
+    Tab:Section({Title = "Main Features"})
+
+    ------------------------------------------------------
+    -- ✅ AUTO SWING
+    ------------------------------------------------------
+    Tab:Toggle({
+        Title = "Auto Swing Saber",
+        Desc = "Auto Click",
+        Value = false,
+        Callback = function(enabled)
+            _G.AutoSwing = enabled
+
+            while _G.AutoSwing do
+                game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("SwingSaber"):FireServer()
+                task.wait(0.05)
+            end
+        end
+    })
+end
+
+------------------------------------------------------
+---------------------- TAB TELEPORT ------------------
+------------------------------------------------------
+
+local Tab = Window:Tab({Title = "Teleport", Icon = "Star"}) do
+    Tab:Section({Title = "Main Features"})
+
+    ------------------------------------------------------
+    -- ✅ AUTO TELEPORT TO SELL (แบบ Toggle)
+    ------------------------------------------------------
+    Tab:Button({
+        Title = "Sell Coin",
+        Desc = "เดินไปขายออโต้",
+        Value = false,
+        Callback = function(enabled)
+            _G.AutoSell = enabled
+
+            while _G.AutoSell do
+                local player = game.Players.LocalPlayer
+                local char = player.Character or player.CharacterAdded:Wait()
+                local hrp = char:WaitForChild("HumanoidRootPart")
+                local TweenService = game:GetService("TweenService")
+
+                local targetPos = Vector3.new(534.7003173828125, 184.34913635253906, 112.10243225097656)
+                local speed = 25
+                local distance = (hrp.Position - targetPos).Magnitude
+                local time = distance / speed
+
+                local tweenInfo = TweenInfo.new(
+                    time,
+                    Enum.EasingStyle.Linear,
+                    Enum.EasingDirection.Out
+                )
+
+                local tween = TweenService:Create(hrp, tweenInfo, {
+                    CFrame = CFrame.new(targetPos)
+                })
+
+                tween:Play()
+
+                task.wait(1)
+            end
+        end
+    })
+end
+
+------------------------------------------------------
+-------------------- SETTINGS TAB ---------------------
+------------------------------------------------------
+
+local Extra = Window:Tab({Title = "Settings", Icon = "wrench"}) do
+    Extra:Section({Title = "Config"})
+    Extra:Button({
+        Title = "Show Message",
+        Desc = "Display a popup",
+        Callback = function()
+            Window:Notify({
+                Title = "สนใจสั่งซื้อ ดิสคอส รีมิกซ์",
+                Desc = "Everything works fine!",
+                Time = 2
+            })
+        end
+    })
+end
+
+-- Final Notification
+Window:Notify({
+    Title = "rMix",
+    Desc = "All components loaded successfully! Credits leak: @x2zu",
+    Time = 4
+})
